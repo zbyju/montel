@@ -1,0 +1,96 @@
+---
+import type { ColorName } from "../../../types/colors.types";
+import type { Link } from "../../../types/menu.types";
+import { colorBg, colorText } from "../../../utils/colors";
+
+interface Props {
+  bg: ColorName;
+  links: Link[];
+}
+
+const { bg, links } = Astro.props;
+const linkColor = `border-${bg}-400 ${colorText(bg, 50)}`;
+---
+
+<button
+  type="button"
+  aria-label="Otevřít navigaci"
+  aria-haspopup="dialog"
+  class="absolute top-9 left-9 flex h-[30px] w-9 cursor-pointer flex-col justify-between"
+  data-dialog-trigger
+>
+  {Array.from({ length: 3 }, () => (
+    <span
+      class:list={["h-1.5 w-full rounded-sm", colorBg(bg, 900)]}
+      aria-hidden="true"
+    />
+  ))}
+</button>
+<dialog
+  aria-label="Hlavní navigace"
+  class:list={[
+    "fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-max max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain p-0 backdrop:bg-black/40",
+    colorBg(bg, 900),
+    colorText(bg, 100),
+  ]}
+  data-site-dialog
+>
+  <div class="relative p-4 pt-14">
+    <form method="dialog">
+      <button
+        type="submit"
+        aria-label="Zavřít navigaci"
+        class="absolute top-2 right-3 cursor-pointer px-2 text-3xl text-rose-400"
+        autofocus
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </form>
+    <ul class="flex flex-col gap-5 text-lg">
+      {links.map((link) => (
+        <li>
+          {"href" in link ? (
+            <a
+              href={link.href}
+              class:list={[
+                "block border-l-2 pl-2 transition hover:border-white hover:text-white",
+                linkColor,
+                link.className,
+              ]}
+            >
+              {link.text}
+            </a>
+          ) : (
+            <>
+              <span
+                class:list={[
+                  "block border-l-2 pl-2 text-sm",
+                  `border-${bg}-400`,
+                  link.className,
+                ]}
+              >
+                {link.text}
+              </span>
+              <ul>
+                {link.links.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class:list={[
+                        "block border-l-2 py-1 pl-4 transition hover:border-white hover:text-white",
+                        linkColor,
+                        item.className,
+                      ]}
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</dialog>

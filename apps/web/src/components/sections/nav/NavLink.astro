@@ -1,6 +1,14 @@
 ---
 import type { ColorName } from "../../../types/colors.types";
 import type { Link as LinkType } from "../../../types/menu.types";
+import {
+  colorBg,
+  colorBgHover,
+  colorText,
+  colorWeighted,
+  hoverColor,
+  oppositeColor,
+} from "../../../utils/colors";
 import Link from "../../elements/Link.astro";
 
 interface Props {
@@ -8,46 +16,51 @@ interface Props {
   bg: ColorName;
 }
 
-const { link: l, bg } = Astro.props;
+const { link, bg } = Astro.props;
+const hoverText = hoverColor(oppositeColor(colorWeighted(bg, 900)));
+const panelId = `nav-group-${link.text}`;
 ---
 
-{
-  "href" in l ? (
-    <Link link={{ href: l.href, text: l.text }} type="ghost" bg={bg} />
-  ) : (
-    <>
-      <button
-        id={`navdropdown-${l.text}-button`}
-        data-dropdown-toggle={`navdropdown-${l.text}`}
-        data-dropdown-delay="100"
-        data-dropdown-trigger="hover"
-        data-dropdown-offset-distance="5"
-        class="cursor-default"
+{"href" in link ? (
+  <Link link={link} type="ghost" bg={bg} />
+) : (
+  <div class="relative" data-nav-group>
+    <button
+      type="button"
+      aria-expanded="false"
+      aria-controls={panelId}
+      class:list={[
+        "inline-flex cursor-pointer rounded-full px-4 py-2 transition-all duration-500 ease-in-out",
+        colorText(bg, 900),
+        colorBgHover(bg, 900),
+        `hover:text-${hoverText}`,
+        link.className,
+      ]}
+    >
+      {link.text}
+    </button>
+    <div id={panelId} class="absolute top-full left-0 z-10 w-44 pt-1" hidden>
+      <ul
+        class:list={[
+          "rounded-lg py-2 text-sm text-gray-700 shadow-sm dark:bg-gray-700 dark:text-gray-200",
+          colorBg(bg, 50),
+        ]}
       >
-        <Link
-          bg={bg}
-          type={"ghost"}
-          link={{ href: null, text: l.text, className: "cursor-default" }}
-        />
-      </button>
-      <div
-        id={`navdropdown-${l.text}`}
-        class={`z-10 hidden bg-${bg}-50 divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700`}
-      >
-        <ul
-          class="py-2 text-sm text-gray-700 dark:text-gray-200"
-          aria-labelledby={`navdropdown-${l.text}`}
-        >
-          {l.links.map((s) => (
+        {link.links.map((item) => (
+          <li>
             <a
-              href={s.href}
-              class={`block px-4 py-2 hover:bg-${bg}-900 hover:text-white transition`}
+              href={item.href}
+              class:list={[
+                "block px-4 py-2 transition hover:text-white",
+                colorBgHover(bg, 900),
+                item.className,
+              ]}
             >
-              {s.text}
+              {item.text}
             </a>
-          ))}
-        </ul>
-      </div>
-    </>
-  )
-}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
