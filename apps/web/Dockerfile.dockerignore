@@ -5,6 +5,7 @@
 !turbo.json
 !apps/web/package.json
 !apps/web/astro.config.mjs
+!apps/web/cache.conf
 !apps/web/tsconfig.json
 !apps/web/public/
 !apps/web/src/

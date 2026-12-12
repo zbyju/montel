@@ -2,6 +2,8 @@
 
 This is an official pnpm starter turborepo.
 
+See [website cache deployment](apps/web/cache-deployment.md) for Apache and Cloudflare settings, validation, and rollback.
+
 ## What's inside?
 
 This turborepo uses [pnpm](https://pnpm.io) as a package manager. It includes the following packages/apps:
