@@ -1,6 +1,6 @@
 ---
 import MainNav from "./MainNav.astro";
-import { HamburgerNavbar } from "./HamburgerNav";
+import MobileNav from "./MobileNav.astro";
 import type { Link as LinkType } from "../../../types/menu.types";
 import type { ColorName } from "../../../types/colors.types";
 
@@ -44,75 +44,14 @@ const links: LinkType[] = [
 ];
 ---
 
-<nav class="w-screen pt-14 mb-24 hidden lg:block">
+<nav aria-label="Hlavní navigace" class="hidden w-screen pt-14 mb-24 lg:block">
   <MainNav links={links} bg={bg} />
 </nav>
 
-<nav class={`h-40 min-h-fit lg:hidden`}>
-  <HamburgerNavbar client:load links={links} bg={bg} />
+<nav aria-label="Hlavní navigace" class="h-40 min-h-fit lg:hidden">
+  <MobileNav links={links} bg={bg} />
 </nav>
 
-<style is:global>
-  /* Position and sizing of burger button */
-  .bm-burger-button {
-    position: absolute;
-    width: 36px;
-    height: 30px;
-    left: 36px;
-    top: 36px;
-  }
-
-  /* Color/shape of burger icon bars */
-  .bm-burger-bars {
-    transition: 0.3s all;
-  }
-
-  /* Color/shape of burger icon bars on hover*/
-  .bm-burger-bars-hover {
-    opacity: 1 !important;
-    filter: brightness(2);
-  }
-
-  /*
-Sidebar wrapper styles
-Note: Beware of modifying this element as it can break the animations - you should not need to touch it in most cases
-*/
-  .bm-menu-wrap {
-    position: fixed;
-    height: 100%;
-  }
-
-  /* General sidebar styles */
-  .bm-menu {
-    padding: 1.5em 1.5em 1.5em 0;
-    font-size: 1.15em;
-    width: auto !important;
-    height: 100%;
-    overflow-y: auto !important;
-    overflow-x: hidden;
-  }
-
-  /* Wrapper for item list */
-  .bm-item-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 0.8em;
-    height: auto !important;
-  }
-
-  /* Individual item */
-  .bm-item {
-    display: inline-block;
-  }
-
-  /* Styling of overlay */
-  .bm-overlay {
-    background: rgba(0, 0, 0, 0.4);
-  }
-
-  .bm-cross-button {
-    right: 16px !important;
-    top: 16px !important;
-  }
-</style>
+<script>
+  import "../../../scripts/desktop-nav";
+</script>

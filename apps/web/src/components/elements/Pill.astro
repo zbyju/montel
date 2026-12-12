@@ -1,0 +1,45 @@
+---
+import type { PillInfo } from "../../types/pill.types";
+import { oppositeColor } from "../../utils/colors";
+
+interface Props {
+  pill: PillInfo;
+}
+
+const { pill } = Astro.props;
+const classes = `inline-flex items-center rounded-full px-4 py-2 bg-${pill.color} text-${oppositeColor(pill.color)}`;
+---
+
+{pill.description ? (
+  <>
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      class:list={[classes, "cursor-pointer"]}
+      data-dialog-trigger
+    >
+      {pill.title}
+    </button>
+    <dialog
+      aria-label={pill.title}
+      class="m-auto w-full max-w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-lg bg-white p-0 text-black backdrop:bg-gray-800/20"
+      data-site-dialog
+    >
+      <div class="p-4">
+        <h3 class="mb-4 text-lg font-bold">{pill.title}</h3>
+        <p class="mb-4">{pill.description}</p>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="cursor-pointer rounded-full bg-rose-700 px-4 py-2 text-white shadow-lg transition hover:bg-rose-800"
+            autofocus
+          >
+            Zavřít
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </>
+) : (
+  <span class={classes}>{pill.title}</span>
+)}
