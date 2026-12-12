@@ -3,6 +3,7 @@ import TheFooter from "../components/sections/TheFooter.astro";
 import TheNav from "../components/sections/nav/TheNav.astro";
 import type { ColorName } from "../types/colors.types";
 import { tailwindToHex } from "../utils/colors";
+import "../styles/global.css";
 
 export interface Props {
   title: string;
@@ -45,7 +46,9 @@ const colorHex = tailwindToHex(bg);
       <slot />
     </main>
     <TheFooter bg={bg} text={text} />
-    <script src="../../node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script>
+      import "flowbite";
+    </script>
   </body>
 </html>
 

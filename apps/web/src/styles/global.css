@@ -1,0 +1,23 @@
+@import "tailwindcss" source("../");
+@plugin "flowbite/plugin";
+@source "../../node_modules/flowbite";
+
+@theme {
+  --breakpoint-xs: 26.25rem;
+}
+
+/* Astro and React compose these utility names from the site's color props. */
+@source inline("{bg-,border-,hover:bg-,hover:border-,hover:text-,text-,from-,to-}{slate,gray,zinc,neutral,stone,red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose}-{50,{100..900..100}}");
+@source inline("fill-{slate,gray,zinc,neutral,stone,red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose}-{50,100,900}");
+@source inline("{bg-,border-,hover:bg-,hover:border-,text-,from-,to-}white");
+@source inline("{xs:,sm:,md:,lg:}{text-{center,left,right},items-{start,end,center},self-{start,end,center}}");
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}

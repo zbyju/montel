@@ -17,7 +17,7 @@ export default function ChildrenByMonth({ records }: Props) {
         data={data}
         indexBy="x"
         keys={["Kluci", "Holky"]}
-        minValue={0}
+        valueScale={{ type: "linear", min: 0 }}
         enableGridX
         enableGridY
         enableLabel={false}

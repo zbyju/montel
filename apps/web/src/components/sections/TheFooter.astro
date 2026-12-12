@@ -28,7 +28,7 @@ const alsoLookAtClass = "ml-4 underline hover:brightness-200";
   >
     <MONTEL color={textColor} className="self-center mt-12 mx-auto" />
     <div
-      class="flex flex-wrap flex-grow justify-between gap-10 my-auto mx-auto"
+      class="flex flex-wrap grow justify-between gap-10 my-auto mx-auto"
     >
       <ContactCard
         department="Fakturační adresa"
@@ -75,22 +75,23 @@ const alsoLookAtClass = "ml-4 underline hover:brightness-200";
         />
         <div class={`w-12 h-1 ${colorBg(text, 300)} mb-7`}></div>
         <h5 class="text-xl font-semibold">Podívejte se také:</h5>
-        <ul class="list-disc" <li></ul>
-        <li class={alsoLookAtClass}>
-          <a href="/babybox" rel="prefetch-intent">Babybox</a>
-        </li>
-        <li class={alsoLookAtClass}>
-          <a href="/kamery" rel="prefetch-intent">Kamery</a>
-        </li>
-        <li class={alsoLookAtClass}>
-          <a href="/cerpadla" rel="prefetch-intent">Tepelná čerpadla</a>
-        </li>
-        <li class={alsoLookAtClass}>
-          <a href="/zabezpeceni" rel="prefetch-intent">Zabezpečení</a>
-        </li>
-        <li class={alsoLookAtClass}>
-          <a href="/kontakt" rel="prefetch-intent">Kontakt</a>
-        </li>
+        <ul class="list-disc">
+          <li class={alsoLookAtClass}>
+            <a href="/babybox" data-astro-prefetch="hover">Babybox</a>
+          </li>
+          <li class={alsoLookAtClass}>
+            <a href="/kamery" data-astro-prefetch="hover">Kamery</a>
+          </li>
+          <li class={alsoLookAtClass}>
+            <a href="/cerpadla" data-astro-prefetch="hover">Tepelná čerpadla</a>
+          </li>
+          <li class={alsoLookAtClass}>
+            <a href="/zabezpeceni" data-astro-prefetch="hover">Zabezpečení</a>
+          </li>
+          <li class={alsoLookAtClass}>
+            <a href="/kontakt" data-astro-prefetch="hover">Kontakt</a>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

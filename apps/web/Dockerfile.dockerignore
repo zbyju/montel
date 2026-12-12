@@ -1,0 +1,13 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!turbo.json
+!apps/web/package.json
+!apps/web/astro.config.mjs
+!apps/web/tsconfig.json
+!apps/web/public/
+!apps/web/src/
+!packages/eslint-config-custom/package.json
+!packages/tsconfig/package.json
+!packages/ui/package.json
