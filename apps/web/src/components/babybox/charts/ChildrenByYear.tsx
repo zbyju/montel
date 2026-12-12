@@ -1,15 +1,11 @@
+import type { StatsByYear } from "../../../logic/babyboxStats";
 import { ResponsiveLine } from "@nivo/line";
-import {
-  calculateChildrenByYear,
-  type Record,
-} from "../../../logic/babyboxStats";
 
 interface Props {
-  records: Record[];
+  rawData: StatsByYear[][];
 }
 
-export default function ChildrenByYear({ records }: Props) {
-  const rawData = calculateChildrenByYear(records);
+export default function ChildrenByYear({ rawData }: Props) {
   const data = [
     {
       id: "Kluci",

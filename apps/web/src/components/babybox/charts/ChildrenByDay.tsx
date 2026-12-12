@@ -1,16 +1,11 @@
+import type { StatsBy } from "../../../logic/babyboxStats";
 import { ResponsiveBar } from "@nivo/bar";
-import {
-  calculateChildrenByDay,
-  type Record,
-} from "../../../logic/babyboxStats";
 
 interface Props {
-  records: Record[];
+  data: StatsBy;
 }
 
-export default function ChildrenByDay({ records }: Props) {
-  const data = calculateChildrenByDay(records);
-
+export default function ChildrenByDay({ data }: Props) {
   return (
     <div className="lg:w-3/5 w-full aspect-video pa-5 m-auto">
       <ResponsiveBar

@@ -1,0 +1,28 @@
+﻿---
+interface Props {
+  rows: { x: string; Kluci: number; Holky: number }[];
+}
+const { rows } = Astro.props;
+---
+
+<details class="mx-auto mt-3 max-w-xl text-left">
+  <summary class="cursor-pointer">Zobrazit údaje v tabulce</summary>
+  <table class="w-full text-left">
+    <thead>
+      <tr>
+        <th scope="col">Období</th>
+        <th scope="col">Kluci</th>
+        <th scope="col">Holky</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.x}</th>
+          <td>{row.Kluci}</td>
+          <td>{row.Holky}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</details>

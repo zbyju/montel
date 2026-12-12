@@ -17,12 +17,30 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import babyboxImage from "../images/babybox_uvod.jpg";
 import babyboxFrontImage from "../images/babybox_front.jpg";
 import monitorInImage from "../images/monitor_in.jpg";
-import { getRecords } from "../logic/babyboxStats";
+import {
+  getRecords,
+  calculateTotal,
+  calculateChildrenByYear,
+  calculateChildrenByMonth,
+  calculateChildrenByDay,
+  calculateChildrenByHour,
+} from "../logic/babyboxStats";
+import StatsTable from "../components/babybox/charts/StatsTable.astro";
 
 const bg = "pink";
 const text = "pink";
 
 const records = getRecords();
+const total = calculateTotal(records);
+const year = calculateChildrenByYear(records);
+const month = calculateChildrenByMonth(records);
+const day = calculateChildrenByDay(records);
+const hour = calculateChildrenByHour(records);
+const yearRows = year[0].map((item, i) => ({
+  x: String(item.x),
+  Kluci: item.y,
+  Holky: year[1][i].y,
+}));
 ---
 
 <Layout
@@ -115,23 +133,24 @@ const records = getRecords();
       }}
     >
       <p>
-        Babyboxy, umístěné v nemocnicích daného regionu, představují <strong
-          >záchranný bod</strong
-        > pro ty, kteří se ocitnou v hluboké životní nouzi. Toto diskrétní
-        řešení nabízí rodičům ve špatné životní situaci možnost zanechat své
-        novorozence v <strong>bezpečném a regulovaném prostředí</strong>, když
-        cítí, že nemohou poskytnout dítěti odpovídající péči. Pomocí moderních
-        technologií babyboxy zajišťují <strong
-          >nepřetržitý dohled a teplotní regulaci</strong
-        > pro miminka. Několika úrovňové notifikační provedení okamžitě
-        informuje obsluhu o vloženém dítěti, které díky tomu v současné době
-        stráví v Babyboxu průměrně pouze asi 6 minut.
-      </p><p class="mt-2">
-        Více o Babyboxech se můžete dozvědět na oficiálních stránkách - <a
-          class="underline"
-          href="https://www.babybox.cz"
-          target="_blank">www.babybox.cz</a
-        >.
+        Babyboxy, umístěné v nemocnicích daného regionu, představují{" "}
+        <strong>záchranný bod</strong> pro ty, kteří se ocitnou v hluboké
+        životní nouzi. Toto diskrétní řešení nabízí rodičům ve špatné životní
+        situaci možnost zanechat své novorozence v{" "}
+        <strong>bezpečném a regulovaném prostředí</strong>, když cítí, že
+        nemohou poskytnout dítěti odpovídající péči. Pomocí moderních
+        technologií babyboxy zajišťují{" "}
+        <strong>nepřetržitý dohled a teplotní regulaci</strong> pro miminka.
+        Několika úrovňové notifikační provedení okamžitě informuje obsluhu o
+        vloženém dítěti, které díky tomu v současné době stráví v Babyboxu
+        průměrně pouze asi 6 minut.
+      </p>
+      <p class="mt-2">
+        Více o Babyboxech se můžete dozvědět na oficiálních stránkách -{" "}
+        <a class="underline" href="https://www.babybox.cz" target="_blank">
+          www.babybox.cz
+        </a>
+        .
       </p>
     </SectionStripe>
 
@@ -149,12 +168,11 @@ const records = getRecords();
       <p>
         V nemocnici je umístěn monitorovací panel v místnosti stálé služby
         (zpravidla na novorozenecké JIP), primárně navržený pro sledování obsahu
-        babyboxu. Panel zobrazuje důležité informace: <strong>teplota</strong>, <strong
-          >napětí</strong
-        >, <strong>stav dvířek</strong>, <strong>stav datové sítě</strong>,
-        nastavené parametry, které umožňuje vzdáleně měnit, a další důležité
-        ukazatele. Jakékoli odchylky nebo neobvyklé události generují
-
+        babyboxu. Panel zobrazuje důležité informace: <strong>teplota</strong>,{" "}
+        <strong>napětí</strong>, <strong>stav dvířek</strong>,{" "}
+        <strong>stav datové sítě</strong>, nastavené parametry, které umožňuje
+        vzdáleně měnit, a další důležité ukazatele. Jakékoli odchylky nebo
+        neobvyklé události generují
         <strong>obrazové upozornění</strong> a na naléhavé události upozorňuje
         navíc <strong>hlasem a tónem</strong>, což zajišťuje vysokou dostupnost
         a spolehlivost Babyboxů. Díky <strong>integrované kameře</strong> vidí
@@ -183,27 +201,34 @@ const records = getRecords();
 
     <CenterSection heading="Statistiky" color="pink">
       <h3 class="text-xl text-center font-bold mt-5">Počet dětí</h3>
-      <ChildrenTotal client:load records={records} />
+      <StatsTable
+        rows={[{ x: "Celkem", Kluci: total[0].value, Holky: total[1].value }]}
+      />
+      <ChildrenTotal client:visible data={total} />
 
       <h3 class="text-xl text-center font-bold mt-10">
         Počet dětí v jednotlivých letech
       </h3>
-      <ChildrenByYear client:load records={records} />
+      <StatsTable rows={yearRows} />
+      <ChildrenByYear client:visible rawData={year} />
 
       <h3 class="text-xl text-center font-bold mt-10">
         Počet dětí podle měsíce
-        <ChildrenByMonth client:load records={records} />
       </h3>
+      <StatsTable rows={month} />
+      <ChildrenByMonth client:visible data={month} />
 
       <h3 class="text-xl text-center font-bold mt-10">
         Počet dětí podle dne v týdnu
       </h3>
-      <ChildrenByDay client:load records={records} />
+      <StatsTable rows={day} />
+      <ChildrenByDay client:visible data={day} />
 
       <h3 class="text-xl text-center font-bold mt-10">
         Počet dětí podle času odložení
       </h3>
-      <ChildrenByHour client:load records={records} />
+      <StatsTable rows={hour} />
+      <ChildrenByHour client:visible data={hour} />
     </CenterSection>
   </div>
 </Layout>

@@ -1,12 +1,11 @@
+import type { StatsTotal } from "../../../logic/babyboxStats";
 import { ResponsivePie } from "@nivo/pie";
-import { calculateTotal, type Record } from "../../../logic/babyboxStats";
 
 interface Props {
-  records: Record[];
+  data: StatsTotal;
 }
 
-export default function ChildrenTotal({ records }: Props) {
-  const data = calculateTotal(records);
+export default function ChildrenTotal({ data }: Props) {
   return (
     <div className="lg:w-3/5 w-full aspect-video pa-5 m-auto">
       <ResponsivePie
