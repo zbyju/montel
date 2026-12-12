@@ -25,6 +25,7 @@ const text = "stone";
 >
   <BigSection
     slot="header"
+    highPriority
     color={bg}
     text={text}
     heading="Pohlídejte svůj domov či firmu z jakéhokoli místa s našimi kamerovými řešeními."
@@ -67,7 +68,7 @@ const text = "stone";
           image: kameryZebrikImage,
           alt: "Instalace kamer na stožát pro lepší rozhled",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -75,7 +76,7 @@ const text = "stone";
           image: kameryZmrzlinaImage,
           alt: "Instalace kamer do zmrzlinového vozíku",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -83,7 +84,7 @@ const text = "stone";
           image: kameryNahoreImage,
           alt: "Kamery instalujeme i vysoko pro celkový pohled na dvůj / prostranství",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
     </div>

@@ -24,13 +24,15 @@ const text = "emerald";
 >
   <BigSection
     slot="header"
+    highPriority
     color="emerald"
     heading="Klíč k modernímu, účinnému a šetrnému vytápění pro váš dům."
     image={{
       image: cerpadloDumImage,
       alt: "Nainstalované tepelné čerpadlo na zdi domu",
       width: "600",
-      className: "max-h-[500px] w-auto mx-auto",
+      maxHeight: 500,
+      className: "mx-auto",
     }}
     links={[{ href: "#offering", text: "Co nabízíme?" }]}
   />
@@ -55,7 +57,7 @@ const text = "emerald";
           image: cerpadlo2Image,
           alt: "Detailní pohled na tepelné čerpadlo na zdi domu",
           width: "400",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -63,7 +65,7 @@ const text = "emerald";
           image: cerpadloInImage,
           alt: "Vnitřní jednotka pro tepelné čerpadlo s barveným displayem",
           width: "400",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -71,7 +73,7 @@ const text = "emerald";
           image: cerpadlo3Image,
           alt: "Tepelné čerpadlo nainstalované vedle domu",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -79,7 +81,7 @@ const text = "emerald";
           image: cerpadloKotelImage,
           alt: "Vnitřní jednotky v kotelně vedle kotlů",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
     </div>

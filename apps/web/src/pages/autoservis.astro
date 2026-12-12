@@ -41,13 +41,15 @@ const text = "indigo";
 >
   <BigSection
     slot="header"
+    highPriority
     color={bg}
     heading="Odborný servis a pneuservis pro všechna vozidla, od malých automobilů po velké nákladní vozy."
     image={{
       image: autoUvodImage,
       alt: "Naši mechanikové opravující dodávku",
       width: "600px",
-      className: "max-h-[500px] w-auto mx-auto",
+      maxHeight: 500,
+      className: "mx-auto",
     }}
     links={[{ href: "#offering", text: "Co nabízíme?" }]}
   />
@@ -77,7 +79,7 @@ const text = "indigo";
           image: autoMainImage,
           alt: "Rozdělané vozidlo pro opravu",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -85,7 +87,7 @@ const text = "indigo";
           image: autod2Image,
           alt: "Další rozdělané vozidlo pro opravu",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -93,7 +95,7 @@ const text = "indigo";
           image: autod3Image,
           alt: "Oprava motoru",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -101,7 +103,7 @@ const text = "indigo";
           image: autod4Image,
           alt: "Další oprava motoru",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -109,7 +111,7 @@ const text = "indigo";
           image: autod5Image,
           alt: "Oprava motoru",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
     </div>
@@ -207,7 +209,7 @@ const text = "indigo";
           image: mirkaImage,
           alt: "Motor",
           width: "450px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -215,7 +217,7 @@ const text = "indigo";
           image: auto11Image,
           alt: "Motor",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -223,7 +225,7 @@ const text = "indigo";
           image: auto1Image,
           alt: "Rozdělané vozidlo",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -231,7 +233,7 @@ const text = "indigo";
           image: autod1Image,
           alt: "Narovnání bočnice po",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -239,7 +241,7 @@ const text = "indigo";
           image: auto2Image,
           alt: "Oprava dveří",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -247,7 +249,7 @@ const text = "indigo";
           image: auto3Image,
           alt: "Oprava dveří",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -255,7 +257,7 @@ const text = "indigo";
           image: auto4Image,
           alt: "Oprava",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -263,7 +265,7 @@ const text = "indigo";
           image: auto6Image,
           alt: "Oprava bagr",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -271,7 +273,7 @@ const text = "indigo";
           image: auto7Image,
           alt: "Oprava motor",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -279,7 +281,7 @@ const text = "indigo";
           image: auto8Image,
           alt: "Technik opravující dodávku",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -287,7 +289,7 @@ const text = "indigo";
           image: auto9Image,
           alt: "Rozdělané agrokulturní vozidlo",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -295,7 +297,7 @@ const text = "indigo";
           image: auto10Image,
           alt: "Opravované agrokulturní vozidlo",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -303,7 +305,7 @@ const text = "indigo";
           image: auto12Image,
           alt: "Oprava nákladního vozidla",
           width: "500px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -311,7 +313,7 @@ const text = "indigo";
           image: auto13Image,
           alt: "Narovnání bočnice před",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -319,7 +321,7 @@ const text = "indigo";
           image: auto14Image,
           alt: "Narovnání bočnice po",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -327,7 +329,7 @@ const text = "indigo";
           image: auto5Image,
           alt: "Servis elektroniky auta",
           width: "400px",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
     </div>

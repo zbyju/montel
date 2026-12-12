@@ -12,6 +12,8 @@ export type ImageElInfo = {
   noShadow?: boolean;
   width?: string;
   height?: string;
+  maxWidth?: number;
+  maxHeight?: number;
 } & ElementInfo;
 
 export type LinkElInfo = {

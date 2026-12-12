@@ -23,6 +23,7 @@ const text = "indigo";
 >
   <BigSection
     slot="header"
+    highPriority
     color={bg}
     heading="Ušetřete čas a peníze a využijte naší expertýzy v oblasti zdvihacích plošin."
     image={{
@@ -48,7 +49,7 @@ const text = "indigo";
           image: plosina1Image,
           alt: "Zdihací plošina",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
       <MyImage
@@ -56,7 +57,7 @@ const text = "indigo";
           image: plosina2Image,
           alt: "Detail zdvihací plošiny",
           width: "500",
-          className: "max-h-[240px]",
+          maxHeight: 240,
         }}
       />
     </div>

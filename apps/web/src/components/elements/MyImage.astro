@@ -1,29 +1,65 @@
 ---
+import { getImage } from "astro:assets";
 import type { ElementInfo, ImageElInfo } from "../../types/element.types";
-import { Image } from "astro:assets";
+import { getImageDisplayWidth } from "../../utils/image";
 
 interface Props extends ElementInfo {
   image: ImageElInfo;
+  widths?: number[];
+  sizes?: string;
+  media?: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high";
 }
 
-const { image, className } = Astro.props;
-
+const { image, className, media, loading = "lazy", fetchpriority } = Astro.props;
+const displayWidth = getImageDisplayWidth(image);
+const width = Math.ceil(displayWidth);
+const {
+  widths = [Math.ceil(width * 0.6), width, width * 2],
+  sizes = `${loading === "lazy" ? "auto, " : ""}min(91.6667vw, ${width}px)`,
+} = Astro.props;
+const optimized = await getImage({
+  src: image.image,
+  width: Number.parseInt(image.width ?? "", 10) || undefined,
+  height: Number.parseInt(image.height ?? "", 10) || undefined,
+  widths,
+  format: "webp",
+  alt: image.alt,
+  loading,
+  fetchpriority,
+});
+const fallback =
+  optimized.srcSet.values.find(({ transform }) => Number(transform.width) >= width) ??
+  optimized.srcSet.values.at(-1);
+// Picture selects this inline fallback whenever the photo's media query fails.
+const transparentPixel =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const shadowStyle =
   image.noShadow === true
     ? "shadow-none hover:shadow-none"
     : "shadow-md hover:shadow-lg";
+const attributes = {
+  ...optimized.attributes,
+  class: `rounded-xl ${shadowStyle} transition-all duration-500 ${image.className ?? ""} w-[var(--image-width)] h-auto`,
+  style: `--image-width: ${displayWidth}px`,
+};
 ---
 
-{
-  (
-    <div class={`${className}`}>
-      <Image
-        src={image.image}
-        width={image.width || "auto"}
-        height={image.height || "auto"}
-        alt={image.alt}
-        class={`rounded-xl ${shadowStyle} transition-all duration-500 ${image.className} w-auto h-auto aspect-auto`}
+<div class={className}>
+  {
+    media ? (
+      <picture class="block">
+        <source media={media} srcset={optimized.srcSet.attribute} sizes={sizes} />
+        <img {...attributes} src={transparentPixel} data-hero-image />
+      </picture>
+    ) : (
+      <img
+        {...attributes}
+        src={fallback?.url ?? optimized.src}
+        srcset={optimized.srcSet.attribute}
+        sizes={sizes}
       />
-    </div>
-  )
-}
+    )
+  }
+</div>

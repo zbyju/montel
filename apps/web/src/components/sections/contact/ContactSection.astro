@@ -100,7 +100,8 @@ const { color, color2, noAddresses = false, className } = Astro.props;
             image: umisteniImage,
             alt: "Naši firmu najdete na cestě k lomu nedaleko Náměště nad Oslavou. Odbočka k lomu je hned před (pokud jedete od Náměště) / za (pokud jedete od Třebíče) odbočkou do Vícenic.",
             width: "900",
-            className: "max-h-[240px] my-auto",
+            maxHeight: 240,
+            className: "my-auto",
             wrap: false,
           }}
         />
@@ -169,7 +170,8 @@ const { color, color2, noAddresses = false, className } = Astro.props;
         image: uvodImage,
         alt: "Model naší firemní budovy",
         width: "600",
-        className: "max-h-[240px] my-auto",
+        maxHeight: 240,
+        className: "my-auto",
         wrap: false,
       }}
     />

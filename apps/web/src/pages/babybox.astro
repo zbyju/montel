@@ -52,6 +52,7 @@ const yearRows = year[0].map((item, i) => ({
 >
   <BigSection
     slot="header"
+    highPriority
     color={bg}
     heading="Pro ty nejmenší v nouzi ostrůvek bezpečí vždy čeká, nesouc naději v těžkých chvílích."
     links={[
@@ -129,7 +130,7 @@ const yearRows = year[0].map((item, i) => ({
         image: babyboxFrontImage,
         alt: "Detailní pohled na Babybox ze přední strany",
         width: "500",
-        className: "max-h-[360px]",
+        maxHeight: 360,
       }}
     >
       <p>
@@ -162,7 +163,7 @@ const yearRows = year[0].map((item, i) => ({
         image: monitorInImage,
         alt: "Nainstalovaný monitorovací panel v prostorách nemocnice",
         width: "400",
-        className: "max-h-[360px]",
+        maxHeight: 360,
       }}
     >
       <p>

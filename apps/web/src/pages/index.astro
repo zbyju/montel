@@ -34,6 +34,7 @@ const iconClass = "max-w-[40px] max-h-[40px]";
 >
   <BigSection
     slot="header"
+    highPriority
     color="blue"
     heading="Kvalita, spolehlivost a odbornost v každé službě, kterou nabízíme. Od vašeho domova po vozový park."
     image={{
@@ -125,7 +126,8 @@ const iconClass = "max-w-[40px] max-h-[40px]";
       image: babyboxImage,
       alt: "Detailní pohled na přední stranu Babyboxu",
       width: "600",
-      className: "max-w-[300px] max-h-[200px]",
+      maxWidth: 300,
+      maxHeight: 200,
     }}
     className="mt-10 shadow-lg rounded-xl"
     innerClassName="lg:w-3/5 mx-auto"
@@ -232,18 +234,18 @@ const iconClass = "max-w-[40px] max-h-[40px]";
           image: areal1Image,
           alt: "Prostranství, parkoviště a prostory firmy Zdeněk Juřica - MONTEL",
           width: "600",
-          height: "auto",
+          maxWidth: 400,
+          maxHeight: 300,
         }}
-        className="max-w-[400px] max-h-[300px]"
       />
       <MyImage
         image={{
           image: tymImage,
           alt: "Tým firma Zdeněk Juřica - MONTEL",
           width: "600",
-          height: "auto",
+          maxWidth: 400,
+          maxHeight: 300,
         }}
-        className="max-w-[400px] max-h-[300px]"
       />
     </div>
   </CenterSection>

@@ -25,12 +25,14 @@ const text = "emerald";
 >
   <BigSection
     slot="header"
+    highPriority
     color={bg}
     heading="Investujte do fotovoltaiky a užívejte si dlouhodobé úspory a čistou energii pro váš domov."
     image={{
       image: fotovoltaikaInstalaceImage,
       alt: "Instalace solárních panelů na střeše velké výrobní haly",
-      className: "max-h-[500px] w-auto mx-auto",
+      maxHeight: 500,
+      className: "mx-auto",
     }}
     links={[{ href: "#offering", text: "Co nabízíme?" }]}
   />
@@ -69,7 +71,7 @@ const text = "emerald";
           image: fotovoltaikaImage,
           alt: "Solární panely na střeše malého domku",
           width: "400",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -77,7 +79,7 @@ const text = "emerald";
           image: fotovoltaikaVelkaImage,
           alt: "Solární panely na střeše velké výrobní haly",
           width: "500",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -85,7 +87,7 @@ const text = "emerald";
           image: fotovoltaikaInstalace3Image,
           alt: "Instalace solárních panelů na vysoké střeše",
           width: "400",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -93,7 +95,7 @@ const text = "emerald";
           image: fotovoltaika3Image,
           alt: "Solární panely s výhledem na Náměšť nad Oslavou",
           width: "500",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -101,7 +103,7 @@ const text = "emerald";
           image: fotovoltaikaInstalace2Image,
           alt: "Instalace panelů na střechu se stínem",
           width: "500",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
       <MyImage
@@ -109,7 +111,7 @@ const text = "emerald";
           image: stridacImage,
           alt: "Baterie a střídač",
           width: "400",
-          className: "max-h-[220px]",
+          maxHeight: 220,
         }}
       />
     </div>

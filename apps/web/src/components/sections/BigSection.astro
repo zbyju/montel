@@ -3,6 +3,7 @@ import Link from "../elements/Link.astro";
 import MyImage from "../elements/MyImage.astro";
 import type { ColorName } from "../../types/colors.types";
 import type { ImageElInfo, LinkElInfo } from "../../types/element.types";
+import { getImageDisplayWidth } from "../../utils/image";
 
 interface Props {
   heading: string;
@@ -11,6 +12,7 @@ interface Props {
   text?: ColorName;
   className?: string;
   image?: ImageElInfo;
+  highPriority?: boolean;
   links?: LinkElInfo[];
 }
 
@@ -20,11 +22,20 @@ const {
   color,
   className,
   image,
+  highPriority,
   links,
   text = color,
 } = Astro.props;
 
 const bg = `bg-${color}-100`;
+const maxImageWidth = image ? Math.ceil(getImageDisplayWidth(image)) : 0;
+const maxCandidate = maxImageWidth * 2;
+// At lg the photo occupies 2/5 of the 11/12 container. At md it spans the container.
+const sizes = `(min-width: 64rem) min(36.6667vw, ${maxImageWidth}px), min(91.6667vw, ${maxImageWidth}px)`;
+const widths = [
+  ...[400, 560, 720, 900, 1120, 1440].filter((width) => width < maxCandidate),
+  maxCandidate,
+];
 ---
 
 <div class={`${bg} ${className}`}>
@@ -62,6 +73,11 @@ const bg = `bg-${color}-100`;
       {
         image ? (
           <MyImage
+            media="(min-width: 48rem)"
+            loading="eager"
+            fetchpriority={highPriority ? "high" : undefined}
+            widths={widths}
+            sizes={sizes}
             image={{
               ...image,
               className: "hidden md:block " + (image.className || ""),
